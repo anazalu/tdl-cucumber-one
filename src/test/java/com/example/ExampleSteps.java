@@ -19,10 +19,13 @@ import io.cucumber.java.en.When;
 public class ExampleSteps {
     private final WebDriver driver = WebDriverConfig.getDriver();
     private By productsLinkBy = By.xpath("//a[@href='/products']");
+    private final By consentButton = By.xpath("//button[@aria-label='Consent']");
+    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
     @Given("I am on the Automation Exercise front page")
     public void i_am_on_the_automation_exercise_page() {
         driver.get("https://www.automationexercise.com/");
+        wait.until(ExpectedConditions.elementToBeClickable(consentButton)).click();
     }
 
     @Then("the page title should be {string}")
@@ -50,7 +53,7 @@ public class ExampleSteps {
 
     @Then ("the Products page opens that has {string} header")
     public void verifyLocationIsProductsPage(String headerText) {
-        // By allProductsHeaderBy = By.xpath("/html/body/section[2]/div[1]/div/div[2]/div/h2");        
+        // By allProductsHeaderBy = By.xpath("/html/body/section[2]/div[1]/div/div[2]/div/h2");
         // By allProductsHeaderBy = By.xpath("//div[@class='container']/h2");
         By allProductsHeaderBy = By.xpath("//h2[contains(., '" + headerText + "')]");
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -67,7 +70,7 @@ public class ExampleSteps {
         WebElement addBlueTop = wait.until(ExpectedConditions.elementToBeClickable(addBlueTopBy));
         addBlueTop.click();
     }
-    
+
     @When("I click on the cart link")
     public void i_click_on_the_cart_link() {
         By viewCartBy = By.xpath("//div[@class='modal-content']//div[@class='modal-body']//a[@href='/view_cart']/u");
@@ -75,7 +78,7 @@ public class ExampleSteps {
         WebElement viewCart = wait.until(ExpectedConditions.elementToBeClickable(viewCartBy));
         viewCart.click();
     }
-    
+
     @Then("I should have {string} in my cart")
     public void have_in_my_cart(String productNameText) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -89,11 +92,11 @@ public class ExampleSteps {
     public void i_add_multiple_products(DataTable dataTable) {
         List<String> items = dataTable.asList(String.class);
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        for (String item : items) {            
+        for (String item : items) {
             By addItemBy = By.xpath("//div[@class='productinfo text-center'][p='" + item + "']/a[@class='btn btn-default add-to-cart']");
             WebElement addItem = wait.until(ExpectedConditions.elementToBeClickable(addItemBy));
             addItem.click();
-            
+
             By continueShoppingBy = By.xpath("//div[@class='modal-content']//div[@class='modal-footer']//button");
             WebElement continueShopping = wait.until(ExpectedConditions.elementToBeClickable(continueShoppingBy));
             continueShopping.click();
@@ -101,14 +104,14 @@ public class ExampleSteps {
     }
 
     @Then("I should have the items in cart")
-    public void i_have_added_multiple_products(DataTable dataTable) {        
+    public void i_have_added_multiple_products(DataTable dataTable) {
         By goToCartBy = By.xpath("//ul[@class='nav navbar-nav']//a[@href='/view_cart']");
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         WebElement goToCart = wait.until(ExpectedConditions.elementToBeClickable(goToCartBy));
         goToCart.click();
-        
+
         List<String> items = dataTable.asList(String.class);
-        for (String item : items) {                
+        for (String item : items) {
             WebElement productInCart = wait.until(ExpectedConditions.visibilityOfElementLocated(
                 By.xpath("//table[@id='cart_info_table']//tr[contains(td[@class='cart_description']//h4/a, '" + item + "')]")
                 ));
