@@ -1,11 +1,16 @@
-package com.example;
+package com.example.stepdefs;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
+
+import com.example.config.WebDriverConfig;
+import com.example.fixtures.ScenarioContext;
+import com.example.pages.ProductDetailPage;
+import io.cucumber.java.en.And;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
@@ -16,11 +21,19 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
-public class ExampleSteps {
+public class UiSteps {
     private final WebDriver driver = WebDriverConfig.getDriver();
     private By productsLinkBy = By.xpath("//a[@href='/products']");
     private final By consentButton = By.xpath("//button[@aria-label='Consent']");
     WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    String productLinkByNumber = "//ul/li/a[@href='/product_details/%d']";
+    ProductDetailPage productDetailPage = new ProductDetailPage();
+
+    private final ScenarioContext scenarioContext;
+
+    public UiSteps(ScenarioContext scenarioContext) {
+        this.scenarioContext = scenarioContext;
+    }
 
     @Given("I am on the Automation Exercise front page")
     public void i_am_on_the_automation_exercise_page() {
@@ -122,5 +135,24 @@ public class ExampleSteps {
     @After()
     public void closeBrowser() {
         WebDriverConfig.quitDriver();
+    }
+
+    @When("user goes to product {int}")
+    public void userGoesToProduct(Integer number) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        By productXpath = By.xpath(String.format(productLinkByNumber, number));
+        wait.until(ExpectedConditions.elementToBeClickable(productXpath)).click();
+    }
+
+    @And("user submits comments")
+    public void userSubmitsComments() {
+        productDetailPage.pageIsDisplayed();
+        productDetailPage.sendReview(scenarioContext.get("commentInput", Map.class));
+        productDetailPage.clickSubmit();
+    }
+
+    @Then("message is displayed")
+    public void messageDisplayed() {
+        productDetailPage.verifyMessageDisplayed();
     }
 }
