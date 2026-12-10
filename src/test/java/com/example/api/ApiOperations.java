@@ -23,12 +23,11 @@ public class ApiOperations {
     }
 
     public Map<String, String> getValuesFromResponse() {
-        String json = getCommentsResponse().then().extract().asString();
-        JsonPath jsonPath = new JsonPath(json);
+        Response response = getCommentsResponse();
 
-        String name = jsonPath.getString("name");
-        String email = jsonPath.getString("email");
-        String body = jsonPath.getString("body");
+        String name = response.jsonPath().getString("[0].name");
+        String email = response.jsonPath().getString("[0].email");
+        String body = response.jsonPath().getString("[0].body");
 
         System.out.println(">>> Comment name: " + name);
         System.out.println(">>> Comment email: " + email);

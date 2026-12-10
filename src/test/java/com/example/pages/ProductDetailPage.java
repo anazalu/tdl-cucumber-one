@@ -7,7 +7,6 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
-import java.util.List;
 import java.util.Map;
 
 public class ProductDetailPage {
@@ -42,5 +41,6 @@ public class ProductDetailPage {
 
     public void verifyMessageDisplayed() {
         wait.until(ExpectedConditions.visibilityOfElementLocated(CONFIRM_MESSAGE));
+        System.out.println(wait.until(ExpectedConditions.visibilityOfElementLocated(CONFIRM_MESSAGE)).getText());
     }
 }
