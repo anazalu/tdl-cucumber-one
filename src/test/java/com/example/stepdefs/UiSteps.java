@@ -6,6 +6,7 @@ import java.util.Map;
 
 import com.example.config.WebDriverConfig;
 import com.example.fixtures.ScenarioContext;
+import com.example.pages.AdHandler;
 import com.example.pages.ProductDetailPage;
 import io.cucumber.java.en.And;
 import org.openqa.selenium.By;
@@ -28,6 +29,7 @@ public class UiSteps {
     WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     String productLinkByNumber = "//ul/li/a[@href='/product_details/%d']";
     ProductDetailPage productDetailPage = new ProductDetailPage();
+    private final AdHandler adHandler = new AdHandler(driver);
 
     private final ScenarioContext scenarioContext;
 
@@ -59,9 +61,7 @@ public class UiSteps {
 
     @When("I click Products link")
     public void clickProductsLink() {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        WebElement productsLink = wait.until(ExpectedConditions.elementToBeClickable(productsLinkBy));
-        productsLink.click();
+        adHandler.click(productsLinkBy);
     }
 
     @Then ("the Products page opens that has {string} header")
@@ -79,17 +79,13 @@ public class UiSteps {
     @When("I add {string} to cart")
     public void i_add_to_cart(String string) {
         By addBlueTopBy = By.xpath("//div[@class='productinfo text-center'][p='Blue Top']/a[@class='btn btn-default add-to-cart']");
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        WebElement addBlueTop = wait.until(ExpectedConditions.elementToBeClickable(addBlueTopBy));
-        addBlueTop.click();
+        adHandler.click(addBlueTopBy);
     }
 
     @When("I click on the cart link")
     public void i_click_on_the_cart_link() {
         By viewCartBy = By.xpath("//div[@class='modal-content']//div[@class='modal-body']//a[@href='/view_cart']/u");
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        WebElement viewCart = wait.until(ExpectedConditions.elementToBeClickable(viewCartBy));
-        viewCart.click();
+        adHandler.click(viewCartBy);
     }
 
     @Then("I should have {string} in my cart")
@@ -104,15 +100,12 @@ public class UiSteps {
     @When("I add these items to cart")
     public void i_add_multiple_products(DataTable dataTable) {
         List<String> items = dataTable.asList(String.class);
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         for (String item : items) {
             By addItemBy = By.xpath("//div[@class='productinfo text-center'][p='" + item + "']/a[@class='btn btn-default add-to-cart']");
-            WebElement addItem = wait.until(ExpectedConditions.elementToBeClickable(addItemBy));
-            addItem.click();
+            adHandler.click(addItemBy);
 
             By continueShoppingBy = By.xpath("//div[@class='modal-content']//div[@class='modal-footer']//button");
-            WebElement continueShopping = wait.until(ExpectedConditions.elementToBeClickable(continueShoppingBy));
-            continueShopping.click();
+            adHandler.click(continueShoppingBy);
         }
     }
 
@@ -120,8 +113,7 @@ public class UiSteps {
     public void i_have_added_multiple_products(DataTable dataTable) {
         By goToCartBy = By.xpath("//ul[@class='nav navbar-nav']//a[@href='/view_cart']");
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        WebElement goToCart = wait.until(ExpectedConditions.elementToBeClickable(goToCartBy));
-        goToCart.click();
+        adHandler.click(goToCartBy);
 
         List<String> items = dataTable.asList(String.class);
         for (String item : items) {
@@ -139,9 +131,8 @@ public class UiSteps {
 
     @When("user goes to product {int}")
     public void userGoesToProduct(Integer number) {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         By productXpath = By.xpath(String.format(productLinkByNumber, number));
-        wait.until(ExpectedConditions.elementToBeClickable(productXpath)).click();
+        adHandler.click(productXpath);
     }
 
     @And("user submits comments")

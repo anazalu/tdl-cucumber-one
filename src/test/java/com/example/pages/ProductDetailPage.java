@@ -25,7 +25,7 @@ public class ProductDetailPage {
     }
 
     public void clickSubmit() {
-        wait.until(ExpectedConditions.elementToBeClickable(SUBMIT_BUTTON)).click();
+        new AdHandler(driver).click(SUBMIT_BUTTON);
     }
 
     public void insertReview(Map<String, String> commentInput) {
@@ -36,5 +36,6 @@ public class ProductDetailPage {
 
     public void verifyMessageDisplayed() {
         wait.until(ExpectedConditions.visibilityOfElementLocated(CONFIRM_MESSAGE));
+        System.out.println(wait.until(ExpectedConditions.visibilityOfElementLocated(CONFIRM_MESSAGE)).getText());
     }
 }
