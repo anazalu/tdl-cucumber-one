@@ -6,9 +6,9 @@ import io.cucumber.testng.CucumberOptions;
 @CucumberOptions(
 		// tags = "@LoginValidCredentials or @DirectoryTabIsSearchButtonDisplayed",
 		features = "src/test/resources/features",
-        glue = { "com.example" }
+        glue = { "com.example.stepdefs" }
 		// plugin = { "pretty", "json:target/cucumber-reports/cucumber.json",
-		// 		"html:target/cucumber-reports/cucumberreport.html", 
+		// 		"html:target/cucumber-reports/cucumberreport.html",
 		// 		"com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"},
 		// monochrome = true
 )

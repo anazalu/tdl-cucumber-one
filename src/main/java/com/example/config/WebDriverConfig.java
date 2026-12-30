@@ -1,4 +1,4 @@
-package com.example;
+package com.example.config;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
