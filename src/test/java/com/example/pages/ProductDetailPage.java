@@ -7,7 +7,6 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
-import java.util.List;
 import java.util.Map;
 
 public class ProductDetailPage {
@@ -29,15 +28,10 @@ public class ProductDetailPage {
         wait.until(ExpectedConditions.elementToBeClickable(SUBMIT_BUTTON)).click();
     }
 
-    public void sendReview(Map<String, String> commentInput) {
-//        wait.until(ExpectedConditions.visibilityOfElementLocated(NAME_INPUT)).sendKeys("name");
-//        wait.until(ExpectedConditions.visibilityOfElementLocated(EMAIL_INPUT)).sendKeys("name@one.lv");
-//        wait.until(ExpectedConditions.visibilityOfElementLocated(TEXT_INPUT)).sendKeys("Review text");
+    public void insertReview(Map<String, String> commentInput) {
         wait.until(ExpectedConditions.visibilityOfElementLocated(NAME_INPUT)).sendKeys(commentInput.get("name"));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(EMAIL_INPUT)).sendKeys(commentInput.get("email").replace("[", "").replace("]", ""));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(EMAIL_INPUT)).sendKeys(commentInput.get("email"));
         wait.until(ExpectedConditions.visibilityOfElementLocated(TEXT_INPUT)).sendKeys(commentInput.get("body"));
-
-        clickSubmit();
     }
 
     public void verifyMessageDisplayed() {

@@ -1,13 +1,10 @@
 package com.example.api;
 
 import io.restassured.RestAssured;
-import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.path.json.JsonPath;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class ApiOperations {
@@ -17,8 +14,6 @@ public class ApiOperations {
     private Response getCommentsResponse() {
         Response response = RestAssured
             .get(baseUri + "/posts/1/comments");
-        String comment = response.body().asPrettyString();
-//        System.out.println(">>> Comment full response: " + comment);
         return response;
     }
 
@@ -26,9 +21,9 @@ public class ApiOperations {
         String json = getCommentsResponse().then().extract().asString();
         JsonPath jsonPath = new JsonPath(json);
 
-        String name = jsonPath.getString("name");
-        String email = jsonPath.getString("email");
-        String body = jsonPath.getString("body");
+        String name = jsonPath.getString("[0].name");
+        String email = jsonPath.getString("[0].email");
+        String body = jsonPath.getString("[0].body");
 
         System.out.println(">>> Comment name: " + name);
         System.out.println(">>> Comment email: " + email);

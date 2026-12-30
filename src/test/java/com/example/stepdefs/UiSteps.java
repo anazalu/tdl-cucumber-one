@@ -147,7 +147,7 @@ public class UiSteps {
     @And("user submits comments")
     public void userSubmitsComments() {
         productDetailPage.pageIsDisplayed();
-        productDetailPage.sendReview(scenarioContext.get("commentInput", Map.class));
+        productDetailPage.insertReview(scenarioContext.get("commentInput", Map.class));
         productDetailPage.clickSubmit();
     }
 
